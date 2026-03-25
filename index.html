@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clinic Appointment Booking</title>
+</head>
+<body>
+
+<h2>Clinic Appointment Booking</h2>
+
+<form onsubmit="return printSummary();">
+    
+    <label for="fullname">Full Name:</label><br>
+    <input type="text" id="fullname" required><br><br>
+
+    <label for="idnum">ID Number:</label><br>
+    <input type="text" id="idnum" required><br><br>
+
+    <label for="service">Select Service:</label><br>
+    <select id="service">
+        <option>Dental Check-up</option>
+        <option>Eye Check-up</option>
+        <option>Physical Exam</option>
+    </select><br><br>
+
+    <label for="sessions">Number of Sessions (max 3):</label><br>
+    <input type="number" id="sessions" min="1" max="3" value="1"><br><br>
+
+    <label for="custType">Customer Type:</label><br>
+    <select id="custType">
+        <option>Regular</option>
+        <option>PWD/Senior</option>
+    </select><br><br>
+
+    <input type="submit" value="Book Appointment">
+
+</form>
+
+<div id="output"></div>
+
+<script>
+function calculateSubtotal(service, sessions) {
+    let price;
+
+    switch(service) {
+        case "Dental Check-up":
+            price = 850;
+            break;
+        case "Eye Check-up":
+            price = 900;
+            break;
+        case "Physical Exam":
+            price = 800;
+            break;
+        default:
+            alert("Service not found");
+            return 0;
+    }
+
+    return price * sessions;
+}
+
+function calculateDiscount(total, custType) {
+    if (custType == "PWD/Senior") {
+        return total * 0.15;
+    } else {
+        return 0;
+    }
+}
+
+function printSummary() {
+
+    let name = document.getElementById("fullname").value;
+    let id = document.getElementById("idnum").value;
+    let service = document.getElementById("service").value;
+    let sessions = parseInt(document.getElementById("sessions").value);
+    let custType = document.getElementById("custType").value;
+
+    let subtotal = calculateSubtotal(service, sessions);
+    let discount = calculateDiscount(subtotal, custType);
+    let total = subtotal - discount;
+
+    let serviceLabel = "";
+
+    switch(service) {
+        case "Dental Check-up":
+            serviceLabel = "Dental Check-up (PHP 850)";
+            break;
+        case "Eye Check-up":
+            serviceLabel = "Eye Check-up (PHP 900)";
+            break;
+        case "Physical Exam":
+            serviceLabel = "Physical Exam (PHP 800)";
+            break;
+    }
+
+    let output = `<h3>Appointment Summary</h3>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>ID Number:</strong> ${id}</p>
+        <p><strong>Service:</strong> ${serviceLabel}</p>
+        <p><strong>Sessions:</strong> ${sessions}</p>
+        <p><strong>Customer Type:</strong> ${custType}</p>
+        <p><strong>Subtotal:</strong> PHP ${subtotal.toFixed(2)}</p>
+        <p><strong>Discount:</strong> PHP ${discount.toFixed(2)}</p>
+        <p><strong>Total:</strong> PHP ${total.toFixed(2)}</p>
+    `;
+
+    document.getElementById("output").innerHTML = output;
+
+    return false; 
+}
+</script>
+
+</body>
+</html>
